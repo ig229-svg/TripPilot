@@ -1,3 +1,5 @@
+import { initSavedBadge } from './storage.js';
+
 /**
  * app.js – shared helpers used by every page (loaded as an ES module).
  *
@@ -208,3 +210,4 @@ export function observeReveal(root = document) {
 
 initHeader();
 observeReveal();
+initSavedBadge();

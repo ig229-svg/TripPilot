@@ -27,6 +27,7 @@
       <nav class="nav" id="site-nav" aria-label="Main">
         <a href="/" aria-current="page">Home</a>
         <a href="/explore.html">Explore</a>
+        <a href="/saved.html">Saved trips <span class="badge-count" data-saved-count hidden>0</span></a>
         <a class="btn btn-primary btn-sm" href="/planner.html">
           <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#plane"></use></svg> Plan a trip
         </a>
@@ -113,6 +114,21 @@
       </div>
     </section>
 
+    <!-- Saved trips quick access (filled by home.js from LocalStorage) -->
+    <section class="section" aria-labelledby="saved-title" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Your trips</span>
+            <h2 id="saved-title">Pick up where you left off</h2>
+            <p>Trips you save are stored in this browser for quick access.</p>
+          </div>
+          <a class="btn btn-outline" href="/saved.html">All saved trips <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow-right"></use></svg></a>
+        </div>
+        <div class="saved-preview-list" id="saved-preview"></div>
+      </div>
+    </section>
+
     <!-- How it works -->
     <section class="section section-alt" aria-labelledby="how-title">
       <div class="container">
@@ -168,6 +184,7 @@
           <ul>
             <li><a href="/planner.html">Trip planner</a></li>
             <li><a href="/explore.html">Explore destinations</a></li>
+            <li><a href="/saved.html">Saved trips</a></li>
           </ul>
         </div>
         <div>
