@@ -336,3 +336,14 @@ and status for each trip.
 
 Local verification succeeded. `npm test` passed 63/63 before and 67/67 after the change,
 with zero failures or skips. No Codex error occurred during implementation or local testing.
+
+#### Deployment verification and Codex error
+
+[GitHub Actions](https://github.com/ig229-svg/TripPilot/actions/runs/50714057142) passed for
+`4f56e72` and Vercel reported deployment complete. The homepage, health endpoint and destination
+list returned HTTP 200. The list reported 16 destinations.
+
+During verification Codex called `Substring(0,100)` on the short health response. PowerShell
+reported "Index and length must refer to a location within the string." The HTTP request
+succeeded, but the command failed to display its body. Codex reran the check using the full
+response and parsed the JSON to confirm `status` was `ok`. No application fix was needed.
