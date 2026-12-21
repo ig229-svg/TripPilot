@@ -73,3 +73,27 @@ Suggested real tasks you can do with Codex on this repository (record what actua
 - `git remote add origin https://github.com/ig229-svg/TripPilot.git` and `git push -u origin main`
   (no force push). `git ls-remote` confirmed `refs/heads/main` = `ae1c1ad`.
 - Next: import into Vercel and verify the public URL.
+
+---
+
+## Stage 1 – Vercel verification (2026-12-21 00:50–00:56 UTC)
+
+Production URL: https://trippilot1.vercel.app/ (deployed by the developer through Vercel).
+
+Verified with anonymous `curl` requests (no cookies or login), so the site is publicly accessible:
+
+| Request | Actual result |
+|---|---|
+| `GET /` | `200 OK`, `text/html`, title "TripPilot – Smart Travel Planner" |
+| `GET /api/health` | `200 OK`, `{"status":"ok","app":"TripPilot","time":"2026-12-21T00:50:37.862Z"}` |
+| `GET /api/nope` | `404`, `{"error":"Not found",...}` (JSON) |
+| `POST /api/health` with body `{bad` | `400`, `{"error":"Malformed JSON",...}` |
+
+Automatic-deployment check:
+- Change: `/api/health` now also returns the app `version` (commit `00c0140`), pushed at 00:50:47 UTC.
+- **Problem:** after more than 5 minutes, production still returned the old response without `version`.
+- **Diagnosis:** GitHub's API showed **zero** deployments and zero commit statuses/check runs for every
+  commit (`ae1c1ad`, `8d0eacb`, `00c0140`). A Vercel project connected to a GitHub repository posts
+  these on each push, so the Vercel project does not appear to be connected to the repository.
+- **Fix required (developer, Vercel dashboard):** Project → Settings → Git → Connect Git Repository →
+  `ig229-svg/TripPilot`, production branch `main`. Status: _pending re-test_.

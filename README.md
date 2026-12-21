@@ -10,7 +10,7 @@ estimated expense breakdowns based on destination, budget, trip duration, number
 ## Links
 
 - GitHub repository: https://github.com/ig229-svg/TripPilot
-- Deployed application: _to be added after the Vercel deployment is verified_
+- Deployed application: https://trippilot1.vercel.app/
 
 ## Technology Stack
 
