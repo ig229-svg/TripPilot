@@ -305,19 +305,34 @@ professor's requirement asks for a **Codex** error, which must come from your ow
 
 ---
 
-## Codex usage – to be completed by the developer
+## Codex usage
 
-The professor requires **three successful Codex prompts and one actual error made by Codex**. These have
-**not** been done yet; nothing below may be filled in until it really happens. Suggested tasks are in
-`docs/CODEX_TASKS.md`.
+### Task 1 – Weather forecast coverage (2026-12-20, New York)
 
-| # | Date | Prompt given to Codex (copy exactly) | What Codex changed (files) | How you verified it (`npm test`, browser) | Result |
-|---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
+Exact prompt
 
-**Actual Codex error** (describe what Codex got wrong, how you noticed, the error message or wrong
-output, and how it was fixed):
+> You are working on my university final project, TripPilot, which is already developed and deployed.
+>
+> Before making any changes, read AGENTS.md, README.md, TESTING.md, and docs/CODEX_TASKS.md.
+>
+> Follow all existing project requirements and execute only the first task in docs/CODEX_TASKS.md.
+>
+> Preserve all existing functionality, run the appropriate tests, and document your actual changes, results, and any errors encountered.
+>
+> Do not fabricate test results or errors. Commit and push the changes once verified, and confirm that the Vercel deployment remains functional.
+>
+> Stop after completing Task 1 and provide a detailed summary.
 
-> _(to be written by the developer after it happens)_
+Added four direct tests in `tests/coverage.test.js` using a simulated 16-day forecast starting
+today in UTC. No application code changed. Reviewed the file and checked the returned dates
+and status for each trip.
+
+| Trip | Verified result |
+|---|---|
+| Day 1 only | Full coverage of day 1 |
+| Days 14–16 | Full coverage through the last forecast date |
+| Days 16–18 | Partial coverage, exactly one covered day (day 16) |
+| Day 17 only | Unavailable, empty days array |
+
+Local verification succeeded. `npm test` passed 63/63 before and 67/67 after the change,
+with zero failures or skips. No Codex error occurred during implementation or local testing.
