@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan a Trip – TripPilot</title>
+  <meta name="description" content="Create a personalized itinerary and estimated budget with TripPilot.">
+  <meta name="theme-color" content="#0a1f3c">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TripPilot home">
+        <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#logo"></use></svg>
+        <span>Trip<b>Pilot</b></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#menu"></use></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/explore.html">Explore</a>
+        <a class="btn btn-primary btn-sm" href="/planner.html" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#plane"></use></svg> Plan a trip
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#route"></use></svg> Trip planner</span>
+        <h1>Design your perfect trip</h1>
+        <p>Share a few details and TripPilot's server will build a day-by-day itinerary with an estimated budget.</p>
+      </div>
+    </section>
+
+    <div class="container page-body">
+      <form class="card planner-form" id="planner-form" novalidate aria-describedby="form-note">
+        <div class="form-errors" id="form-errors" tabindex="-1" hidden></div>
+
+        <!-- 1. Where -->
+        <section class="form-section" aria-labelledby="sec-where">
+          <div class="form-section-head">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div><h2 id="sec-where">Where are you going?</h2><p>Choose from our curated destinations.</p></div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="departureCity">Departure city</label>
+              <div class="input-wrap">
+                <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#plane"></use></svg>
+                <input class="input" id="departureCity" name="departureCity" type="text" placeholder="e.g. Newark, NJ" autocomplete="address-level2" required minlength="2" maxlength="60" aria-describedby="departureCity-hint departureCity-error">
+              </div>
+              <span class="hint" id="departureCity-hint">Used to estimate your travel distance and fare.</span>
+              <span class="field-error" id="departureCity-error"></span>
+            </div>
+            <div class="field">
+              <label for="destination">Destination</label>
+              <div class="input-wrap">
+                <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#pin"></use></svg>
+                <select class="input" id="destination" name="destination" required aria-describedby="destination-error">
+                  <option value="">Loading destinations…</option>
+                </select>
+              </div>
+              <span class="field-error" id="destination-error"></span>
+            </div>
+          </div>
+          <div class="dest-preview" id="dest-preview" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- 2. When -->
+        <section class="form-section" aria-labelledby="sec-when">
+          <div class="form-section-head">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div><h2 id="sec-when">When are you traveling?</h2><p>Trips can last from 1 to 30 days.</p></div>
+          </div>
+          <div class="duration-toggle" role="group" aria-label="Trip length input">
+            <button type="button" data-mode="days" aria-pressed="true">Number of days</button>
+            <button type="button" data-mode="end" aria-pressed="false">Return date</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="startDate">Start date</label>
+              <input class="input" id="startDate" name="startDate" type="date" required aria-describedby="startDate-error">
+              <span class="field-error" id="startDate-error"></span>
+            </div>
+            <div class="field" id="days-field">
+              <label for="days">Trip length (days)</label>
+              <input class="input" id="days" name="days" type="number" min="1" max="30" step="1" required aria-describedby="days-error">
+              <span class="field-error" id="days-error"></span>
+            </div>
+            <div class="field" id="end-field" hidden>
+              <label for="endDate">Return date</label>
+              <input class="input" id="endDate" name="endDate" type="date" aria-describedby="endDate-error">
+              <span class="field-error" id="endDate-error"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Who & budget -->
+        <section class="form-section" aria-labelledby="sec-who">
+          <div class="form-section-head">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div><h2 id="sec-who">Travelers and budget</h2><p>Your total budget for the whole group, in U.S. dollars.</p></div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="travelers">Number of travelers</label>
+              <div class="input-wrap">
+                <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#users"></use></svg>
+                <input class="input" id="travelers" name="travelers" type="number" min="1" max="20" step="1" required aria-describedby="travelers-error">
+              </div>
+              <span class="field-error" id="travelers-error"></span>
+            </div>
+            <div class="field">
+              <label for="budget">Total budget (USD)</label>
+              <div class="input-wrap">
+                <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#wallet"></use></svg>
+                <input class="input" id="budget" name="budget" type="number" min="1" max="1000000" step="any" required aria-describedby="budget-error">
+              </div>
+              <span class="field-error" id="budget-error"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Stay & style -->
+        <section class="form-section" aria-labelledby="sec-style">
+          <div class="form-section-head">
+            <span class="step-num" aria-hidden="true">4</span>
+            <div><h2 id="sec-style">Accommodation and travel style</h2><p>These choices have the biggest effect on cost.</p></div>
+          </div>
+          <fieldset style="border:0;padding:0;margin:0" aria-describedby="accommodation-error">
+            <legend class="field-label" style="margin-bottom:10px">Preferred accommodation</legend>
+            <div class="choice-grid grid-4">
+              <label class="choice"><input type="radio" name="accommodation" value="hotel" required><span class="choice-body"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#bed"></use></svg><span><span class="choice-title">Hotel</span><br><span class="choice-desc">Private room, 2 per room</span></span></span></label>
+              <label class="choice"><input type="radio" name="accommodation" value="hostel"><span class="choice-body"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#users"></use></svg><span><span class="choice-title">Hostel</span><br><span class="choice-desc">A bed per traveler</span></span></span></label>
+              <label class="choice"><input type="radio" name="accommodation" value="apartment"><span class="choice-body"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#landmark"></use></svg><span><span class="choice-title">Apartment</span><br><span class="choice-desc">Whole unit, up to 4</span></span></span></label>
+              <label class="choice"><input type="radio" name="accommodation" value="resort"><span class="choice-body"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#umbrella"></use></svg><span><span class="choice-title">Resort</span><br><span class="choice-desc">Amenities included</span></span></span></label>
+            </div>
+            <span class="field-error" id="accommodation-error"></span>
+          </fieldset>
+          <fieldset style="border:0;padding:0;margin:0" aria-describedby="style-error">
+            <legend class="field-label" style="margin-bottom:10px">Travel style</legend>
+            <div class="choice-grid grid-3">
+              <label class="choice"><input type="radio" name="style" value="budget" required><span class="choice-body"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#wallet"></use></svg><span><span class="choice-title">Budget</span><br><span class="choice-desc">Street food, public transit, free sights</span></span></span></label>
+              <label class="choice"><input type="radio" name="style" value="standard"><span class="choice-body"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#compass"></use></svg><span><span class="choice-title">Standard</span><br><span class="choice-desc">Comfortable stays and local restaurants</span></span></span></label>
+              <label class="choice"><input type="radio" name="style" value="luxury"><span class="choice-body"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#sparkles"></use></svg><span><span class="choice-title">Luxury</span><br><span class="choice-desc">Fine dining, private transfers, premium tours</span></span></span></label>
+            </div>
+            <span class="field-error" id="style-error"></span>
+          </fieldset>
+        </section>
+
+        <!-- 5. Interests -->
+        <section class="form-section" aria-labelledby="sec-interests">
+          <div class="form-section-head">
+            <span class="step-num" aria-hidden="true">5</span>
+            <div><h2 id="sec-interests">What do you enjoy?</h2><p>Select one or more interests. Activities are matched to them.</p></div>
+          </div>
+          <fieldset style="border:0;padding:0;margin:0" aria-describedby="interests-error">
+            <legend class="sr-only">Travel interests</legend>
+            <div class="chips" id="interest-chips"></div>
+            <span class="field-error" id="interests-error" style="margin-top:10px"></span>
+          </fieldset>
+        </section>
+
+        <div class="form-footer">
+          <p id="form-note"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#shield"></use></svg> Your plan is calculated on our server. All prices are estimates, not booking prices.</p>
+          <button class="btn btn-primary btn-lg" type="submit" id="submit-btn">
+            <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#sparkles"></use></svg> <span>Generate itinerary</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="results-loading" class="results-skeleton" hidden aria-hidden="true">
+        <p class="loading-text"><span class="dot-spinner"></span> Building your personalized itinerary…</p>
+        <div class="skeleton sk-banner"></div>
+        <div class="sk-row"><div class="skeleton sk-card"></div><div class="skeleton sk-card"></div><div class="skeleton sk-card"></div><div class="skeleton sk-card"></div></div>
+        <div class="skeleton sk-day"></div>
+      </div>
+
+      <section class="results" id="results" hidden aria-live="polite" tabindex="-1" aria-label="Your trip plan"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#logo"></use></svg><span>Trip<b>Pilot</b></span></a>
+          <p>Personalized itineraries and honest budget estimates for travelers, students and families.</p>
+        </div>
+        <div>
+          <h4>Plan</h4>
+          <ul>
+            <li><a href="/planner.html">Trip planner</a></li>
+            <li><a href="/explore.html">Explore destinations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular</h4>
+          <ul>
+            <li><a href="/planner.html?destination=paris">Paris</a></li>
+            <li><a href="/planner.html?destination=tokyo">Tokyo</a></li>
+            <li><a href="/planner.html?destination=cancun">Cancún</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>About</h4>
+          <p>All prices are estimates for planning only, not real-time booking prices. Photos from <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a>.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> TripPilot · Developed by Israel Gutierrez</span>
+        <span>Built with HTML, CSS, JavaScript &amp; Express</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/planner.js"></script>
+</body>
+</html>

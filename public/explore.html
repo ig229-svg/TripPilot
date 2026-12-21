@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Destinations – TripPilot</title>
+  <meta name="description" content="Discover TripPilot's curated destinations, popular attractions and estimated daily costs.">
+  <meta name="theme-color" content="#0a1f3c">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TripPilot home">
+        <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#logo"></use></svg>
+        <span>Trip<b>Pilot</b></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#menu"></use></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/explore.html" aria-current="page">Explore</a>
+        <a class="btn btn-primary btn-sm" href="/planner.html">
+          <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#plane"></use></svg> Plan a trip
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#compass"></use></svg> Explore</span>
+        <h1>Discover your next destination</h1>
+        <p>Every destination below has curated attractions, dining suggestions and cost data, so TripPilot can plan it for you.</p>
+      </div>
+    </section>
+
+    <div class="container page-body">
+      <div id="explore-controls"></div>
+      <div class="results-count" id="results-count" aria-live="polite"></div>
+      <div class="dest-grid" id="explore-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#logo"></use></svg><span>Trip<b>Pilot</b></span></a>
+          <p>Personalized itineraries and honest budget estimates for travelers, students and families.</p>
+        </div>
+        <div>
+          <h4>Plan</h4>
+          <ul>
+            <li><a href="/planner.html">Trip planner</a></li>
+            <li><a href="/explore.html">Explore destinations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular</h4>
+          <ul>
+            <li><a href="/planner.html?destination=paris">Paris</a></li>
+            <li><a href="/planner.html?destination=tokyo">Tokyo</a></li>
+            <li><a href="/planner.html?destination=cancun">Cancún</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>About</h4>
+          <p>All prices are estimates for planning only, not real-time booking prices. Photos from <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a>.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> TripPilot · Developed by Israel Gutierrez</span>
+        <span>Built with HTML, CSS, JavaScript &amp; Express</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/explore.js"></script>
+</body>
+</html>
