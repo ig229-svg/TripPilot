@@ -6,7 +6,7 @@
 
 Status values: **Pass** (executed and matched the expected result) · **Fail** · **Pending** (not yet executed).
 
-**Summary:** 36 deployed/UI tests (D-01 – D-36) with 35 Pass and 1 Pending (D-33 real phone), plus 14 Stage 5 regression checks (S-01 – S-14), all Pass. 71 automated tests pass.
+**Summary:** 36 deployed/UI tests (D-01 – D-36) with 36 Pass, 0 Fail and 0 Pending, plus 14 Stage 5 regression checks (S-01 – S-14), all Pass. 71 automated tests pass.
 Only tests that were actually executed are marked Pass or Fail.
 
 ## A. Local automated tests
@@ -53,7 +53,7 @@ Execution environment for D-01 – D-16: `curl` from the developer's Windows mac
 
 ## C. User-interface and feature tests
 
-D-17 – D-22 were executed on 2026-12-21 against the deployment of commit `f516a81`; D-23 – D-34 against `89e224a` (Stage 4).
+The earlier checks for D-17 – D-22 were executed on 2026-12-21 against the deployment of commit `f516a81`; D-23 – D-34 against `89e224a` (Stage 4). The student’s physical-device session is documented separately below.
 
 | Test ID | Feature under test | Test steps | Expected result | Actual result | Status | Fix and retest notes |
 |---|---|---|---|---|---|---|
@@ -65,7 +65,7 @@ D-17 – D-22 were executed on 2026-12-21 against the deployment of commit `f516
 | D-22 | Oversized text field | `departureCity` of 200 characters (curl, production) | 400 "at most 60 characters" | 400 "Departure city must be at most 60 characters." | Pass | |
 | D-23 | Save trip | Generate Newark → Paris (4 days, starting 5 days ahead), click Save trip | Button changes to saved state; nav badge shows 1 | Headless Chrome on production (automated via the DevTools Protocol), 2026-12-21 ~01:45 UTC, deployment of `89e224a`: button "Saved · view all", badge "1" | Pass | |
 | D-24 | Restore after refresh | Save a second trip (Seattle → Tokyo), open/refresh Saved trips | Both trips listed | Saved page listed "5-day trip to Tokyo · Feb 2027" and "4-day trip to Paris · Dec 2026" | Pass | |
-| D-25 | Restore after reopening browser | Close the browser process completely, start a new one with the same profile, open Saved trips | Trips still listed | After restart both trips were still listed | Pass | Automated restart of headless Chrome; developer should repeat with a normal browser window (see checklist). |
+| D-25 | Restore after reopening browser | Close the browser process completely, start a new one with the same profile, open Saved trips | Trips still listed | After restart both trips were still listed | Pass | Automated restart of headless Chrome; the student also confirmed persistence on the iPhone (D-33). |
 | D-26 | Rename saved trip | Rename the first card, then reload | New name kept after reload | First card (the Tokyo trip) renamed to "Paris honeymoon"; name kept after reload | Pass | Test name text was arbitrary. |
 | D-27 | Delete saved trip | Delete a trip (confirm), reload | Trip removed; badge updates | After delete + reload only "Paris honeymoon" remained; badge "1" | Pass | |
 | D-28 | Edit & regenerate | Saved trips → Edit & regenerate → choose Luxury → Generate → Update saved trip | Saved trip now has the new plan | Stored trip changed to style `luxury`, total $9,316 (other trip unchanged: standard, $2,979) | Pass | |
@@ -73,11 +73,23 @@ D-17 – D-22 were executed on 2026-12-21 against the deployment of commit `f516
 | D-30 | CSV export | Click Download CSV on the Paris plan; compare file with the screen | File downloads; totals match the UI | File `trippilot-paris-2026-12-25.csv`; row `Total estimated cost,2979,...` matches UI total $2,979; UTF-8 BOM bytes `EF BB BF` (checked locally) | Pass | Developer should also open a CSV in Excel/Google Sheets (checklist). |
 | D-31 | Weather retrieval | Plan a trip starting 5 days ahead | Forecast in °F for every trip day | "Forecast available for all 4 trip days.", 4 forecast cards, chips on day cards | Pass | |
 | D-32 | Weather outside window / failure | (a) Tokyo trip 60 days ahead; (b) block `/api/weather` in the browser; (c) invalid weather queries with curl | (a) clear "not available yet" message; (b) warning + itinerary still shown; (c) 400 | (a) "Forecasts are only available up to 16 days ahead (through 2027-01-05)… not available yet"; (b) "Weather is temporarily unavailable. Your itinerary and budget are not affected." with 3 day cards shown; (c) 400 for unsupported destination, missing destination, 2027-02-30, days=99, unknown parameter | Pass | Server-side Open-Meteo failure (503) is covered by the automated test in `tests/weather.test.js`. |
-| D-33 | Phone layout (every page) | Automated: load every page at 360×740, 390×844 and 768×1024 and compare page width with screen width. Manual: real phone | No horizontal scrolling; readable | Automated on production: page width equals screen width on all 4 pages at all 3 sizes (12 checks). Real phone: not yet tested | Pending | Fixed during Stage 4: the statistics table widened the page on phones (grid `min-width: 0`). Mark Pass after the real-phone check. |
+| D-33 | Mobile layout and functionality | Check all four pages at 360×740, 390×844 and 768×1024 and on a physical phone | Readable pages without horizontal scrolling and working mobile navigation | Page width matched screen width in all 12 automated production checks. Israel Gutierrez also tested all four pages and mobile navigation on an iPhone 15 Pro Max on December 20, 2026. | Pass | Stage 4 fixed statistics table overflow with `min-width: 0`. See the student’s results below. |
 | D-34 | Laptop layout | Automated at 1366×768 and 1920×1080 on every page | Layout correct, no horizontal scrolling | Automated on production: no horizontal overflow on all 4 pages at both sizes; screenshots reviewed at 1366 px | Pass | |
 | D-35 | Navigation & keyboard | Real key events (DevTools Protocol `Input.dispatchKeyEvent`) on the local build of `d65de94`: Tab through the planner, Space on an interest, Enter to submit; on 390 px, Tab to the menu button and press Enter. All nav links checked by the link audit (S-05) | Logical tab order, visible focus, form usable by keyboard, menu opens | Order: Skip link → logo → Home → Explore → Saved trips → Plan a trip → departure city → destination → duration toggle → dates → days → travelers → budget → accommodation → style → interests. Space checked "adventure"; Enter generated 5 days and moved focus to the results; mobile menu opened (`aria-expanded=true`). Inputs show focus with a teal border and glow | Pass | Developer can repeat in a normal browser for the demo. |
 | D-36 | Automated tests in CI | Push to GitHub; open the Actions tab | "Tests" workflow passes | Run for `89e224a`: success | Pass | |
 
+
+### D-33 physical-device results
+
+**Israel Gutierrez performed these tests manually on December 20, 2026, using a physical iPhone 15 Pro Max.**
+Codex documented the student’s results. The student recorded the session and extracted screenshots for the individual report.
+
+- Home, Planner, Explore and Saved Trips passed the responsive layout and mobile navigation checks.
+- Itinerary generation, budget calculations, interactive statistics and charts, weather forecasts and CSV export passed.
+- The student confirmed that destination search and filters worked and that trips could be saved, renamed and deleted.
+- After closing and reopening the browser, the student confirmed that saved trips were still available.
+
+These results count as one D-33 pass. The individual checks are not additional test cases.
 
 ## D. Stage 5 – Final regression and quality assurance (2026-12-21)
 

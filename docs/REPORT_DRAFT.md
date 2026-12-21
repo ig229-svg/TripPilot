@@ -77,7 +77,7 @@ I tested at three levels:
 - **Automated tests:** 71 tests with Node's built-in test runner. They cover validation, routes,
   itinerary and budget math, CSV output and the weather route with a simulated Open-Meteo failure. All
   pass locally and in GitHub Actions.
-- **Tests on the deployed site:** `TESTING.md` records 35 passing deployment and UI checks, including local keyboard testing, and one pending real-phone check. Examples:
+- **Deployment and UI checks:** All 36 checks in `TESTING.md` passed, including my physical phone test and the local keyboard check. Examples:
   - empty input, malformed JSON, a negative budget and 0 travelers return 400;
   - a 20 KB body returns 413;
   - the budget categories always add up to the total;
@@ -85,7 +85,14 @@ I tested at three levels:
   - the CSV total matches the screen.
 - **Final regression (Stage 5):** 50 scripted API requests (50/50 passed), plus a browser audit for
   console errors, broken links, accessibility, contrast, security headers and responsive layout.
-- [Add the result of your own phone test (D-33), and your own manual checks.]
+  All 14 Stage 5 checks passed.
+
+For D-33, I tested TripPilot on my iPhone 15 Pro Max on December 20, 2026. All four pages
+adapted to the screen, and mobile navigation worked. I generated an itinerary and checked the
+budget, interactive charts and statistics, weather forecast and CSV export. I also confirmed
+that destination search and filtering worked. I saved, renamed and deleted trips, then verified
+that saved trips remained available after I closed and reopened the browser. I recorded the
+session and extracted screenshots for this report.
 
 ## 5. Problems encountered and how they were fixed
 
@@ -131,7 +138,7 @@ cloud storage, more destinations, map views, and PDF or calendar export.
   repository misconnection;
 - reviewed and confirmed every development stage and tested the deployed site on your own devices;
 - ran the Codex tasks;
-- recorded and narrated the demo video and wrote this report.
+- performed and recorded physical mobile testing and extracted screenshots.
 
 Add anything else you personally did.]
 

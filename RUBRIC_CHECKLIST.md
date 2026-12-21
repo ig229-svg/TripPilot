@@ -4,7 +4,7 @@ Status legend: ✅ done with evidence · 🟡 needs developer action · ⬜ not 
 
 - **Live app:** https://trippilot1.vercel.app/
 - **Repository:** https://github.com/ig229-svg/TripPilot
-- **Last updated:** 2026-12-21 (after Codex Task 3)
+- **Last updated:** 2026-12-21 (including student mobile testing)
 
 ## 1. Grading categories
 
@@ -13,9 +13,9 @@ Status legend: ✅ done with evidence · 🟡 needs developer action · ⬜ not 
 | Working application | 30 | Public Vercel app; Express server with meaningful logic; rejects empty, malformed and oversized input; front end shows errors | ✅ | Live URL; `server.js`, `lib/`; TESTING D-01 – D-22, S-02 (50/50 API checks), S-13 (full flow) | None | 👤 Run the demo flow once before recording |
 | Scope & advanced features | 15 | ≥ 1 advanced feature (browser storage committed in proposal) | ✅ | Storage (D-23 – D-28), statistics (S-13, Stage 4 screenshots), weather (D-31, D-32), search/filter (D-29), CSV (D-30), automated tests + CI (D-36, S-01). README "Advanced features" | None | 👤 Show each in the video |
 | Demo video | 15 | ≤ 5 minutes; workflow, DevTools request/response, server rejection, advanced features, code explanation | 🟡 | Script: `docs/DEMO_SCRIPT.md` | 👤 Record, narrate, upload, add link | Check length ≤ 5:00 |
-| Individual report | 15 | 2–3 pages: URLs, app description, request flow, files and functions, testing, failures and fixes, limitations, AI usage, contributions | 🟡 | Draft: `docs/REPORT_DRAFT.md`; facts in `DEVELOPMENT_LOG.md`, `TESTING.md` | 👤 Take screenshots, finalize text, export PDF | 👤 Proofread |
+| Individual report | 15 | 2–3 pages: URLs, app description, request flow, files and functions, testing, failures and fixes, limitations, AI usage, contributions | 🟡 | Draft: `docs/REPORT_DRAFT.md`; facts in `DEVELOPMENT_LOG.md`, `TESTING.md` | 👤 Select screenshots, finalize text, export PDF | 👤 Proofread |
 | Proposal | 10 | Proposal content matches the app | 🟡 | `AGENTS.md` §1 (proposal, primary feature: browser storage) | 👤 Confirm it matches what you submitted | – |
-| Testing | 10 | ≥ 12 test cases executed on the deployed site, documented | ✅ | `TESTING.md`: 35 deployed/UI tests Pass + 14 Stage 5 checks Pass; 71 automated tests | Optional: D-33 on your phone | 👤 Do D-33 and record the result |
+| Testing | 10 | ≥ 12 test cases executed on the deployed site, documented | ✅ | `TESTING.md`: 36/36 deployment and UI checks, 14/14 Stage 5 checks, 71/71 automated tests | None for D-33 | Israel Gutierrez passed D-33 on an iPhone 15 Pro Max, December 20, 2026 |
 | Code & README | 5 | Readable, organized code; complete README | ✅ | Commented modules in `lib/` and `public/js/`; `README.md` (install, run, env vars, API, validation, calculations, testing, limitations, future work) | None | – |
 | **Total** | **100** | | | | | |
 
@@ -47,7 +47,7 @@ Status legend: ✅ done with evidence · 🟡 needs developer action · ⬜ not 
 | Front end shows readable errors | Yes | D-18 |
 | User text never executed as HTML/JS | Yes | `textContent` everywhere; CSP; S-08 |
 | Server rejection demonstrable with DevTools | Yes | D-18; demo script step 5 |
-| Responsive phone, tablet and laptop; accessible contrast; keyboard | Yes (real phone pending) | S-06, S-12, D-34, D-35; D-33 pending |
+| Responsive phone, tablet and laptop; accessible contrast; keyboard | Yes | S-06, S-12, D-33 (physical iPhone 15 Pro Max), D-34, D-35 |
 | Every visible button works; no dead links | Yes | S-05 link audit; every button exercised in D-tests |
 | AGENTS.md, README, TESTING, DEVELOPMENT_LOG, RUBRIC_CHECKLIST | Yes | Repository root |
 | 3 Codex prompts + 1 Codex error | Recorded | `DEVELOPMENT_LOG.md` has three prompts and two verification command errors with corrections. Include an example in the report. |

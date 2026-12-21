@@ -279,7 +279,10 @@ npm test
 
 - **Automated tests:** 71 tests covering validation, routes, itinerary and budget math, CSV export
   and weather (with a mocked Open-Meteo). They run in GitHub Actions on every push.
-- **Tests on the deployed site:** documented in [TESTING.md](TESTING.md) with the actual results.
+- **Deployment and UI checks:** 36/36 passed, plus 14/14 Stage 5 regression checks.
+  On December 20, 2026, Israel Gutierrez tested TripPilot on a physical iPhone 15 Pro Max,
+  including destination filtering and saved trip persistence after reopening the browser.
+  See [TESTING.md](TESTING.md#d-33-physical-device-results) for the full mobile results.
 
 ## Project documentation
 

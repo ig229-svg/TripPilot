@@ -13,9 +13,10 @@
 
 - [x] **Codex:** complete the 3 tasks in `docs/CODEX_TASKS.md`, and record the prompts and one real Codex
       error in `DEVELOPMENT_LOG.md` ("Codex usage" section). Commit and push.
-- [ ] **Phone test (D-33):** open every page on your phone. In `TESTING.md`, set D-33 to Pass or Fail
-      and add the phone model and what you saw.
-- [ ] **Screenshots:** take the screenshots in section 2.
+- [x] **Phone test (D-33):** Israel Gutierrez tested all four pages on an iPhone 15 Pro Max
+      on December 20, 2026. All checks passed, including search, filters and persistence after browser restart.
+- [x] **Mobile evidence:** The student recorded the session and extracted report screenshots.
+- [ ] **Screenshots:** Review the mobile screenshots and collect any remaining evidence from section 2.
 - [ ] **Demo video:** record it with `docs/DEMO_SCRIPT.md` (≤ 5:00), upload it as unlisted, and test the
       link in a private window.
 - [ ] **Report:** rewrite `docs/REPORT_DRAFT.md` in your own words. Fill every **[bracket]**, add 1–2
@@ -65,14 +66,14 @@ Use real screenshots of the **deployed** site.
 Suggested report figures: **L3** (results on laptop) and **P3** (same view on phone), side by side.
 Keep the others for the video or an appendix if the professor allows it.
 
-## 3. Canvas submission (check before submitting)
+## 3. Canvas submission (pending)
 
 - [ ] Repository URL opens without logging in (test in a private window).
 - [ ] Deployed URL opens without logging in and a trip can be generated.
 - [ ] Demo video link opens without logging in and the video is ≤ 5:00.
 - [ ] Report PDF is 2–3 pages, includes both URLs and the video link, and has no placeholders left.
 - [ ] Report mentions three Codex prompts and one real Codex error (only what really happened).
-- [ ] README has both URLs; TESTING.md has ≥ 12 deployed tests with actual results (35 passing deployment/UI checks + 14 regression checks).
+- [ ] README has both URLs; TESTING.md has ≥ 12 deployed tests with actual results (36/36 deployment and UI checks, 14/14 regression checks, 71/71 automated tests).
 - [ ] Submit everything Canvas asks for (URLs in the text box or comments, PDF uploaded) before
       **11:59 PM, Dec 21, 2026**.
 
