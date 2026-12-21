@@ -31,7 +31,7 @@ are approximate. Rehearse once with a timer.
 | **3:05 – 3:45** | Click **Save trip** (badge shows 1) → **Saved trips**. **Rename** the trip → press **F5** to refresh (still there) → **CSV** (open the file briefly) → mention Edit & regenerate → **Delete** | "Browser storage is my main advanced feature. Saved trips are kept in LocalStorage, so they survive refreshing and reopening the browser. I can rename, edit and regenerate, export to CSV, or delete them. The page also explains that trips stay on this device only." |
 | **3:45 – 4:05** | **Explore**: type "peru"; reset; choose region Europe + interest Beaches; Budget style; move the price slider; sort by lowest cost | "In Explore, the server searches and filters the destinations by name, region, interest, travel style and maximum daily cost." |
 | **4:05 – 4:40** | VS Code: `server.js`, the `app.post('/api/plan'…)` route (around line 100), then `lib/validation.js` → `validatePlanInput()` (budget and travelers checks) | "Here is the important code. This route checks that the request is JSON, then calls validatePlanInput, which checks every field again on the server: types, ranges, dates and allowed values. Only then does it build the plan. That's why invalid input can't get through even if the browser is bypassed." |
-| **4:40 – 4:55** | GitHub repo → **Actions** tab (green check), then back to the live site | "I wrote 63 automated tests that run on every push, and Vercel redeploys automatically. Thanks for watching." |
+| **4:40 – 4:55** | GitHub repo → **Actions** tab (green check), then back to the live site | "The project has 71 automated tests that run on every push, and Vercel redeploys automatically. Thanks for watching." |
 
 ## Checklist while editing
 

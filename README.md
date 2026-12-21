@@ -43,7 +43,7 @@ students, families and anyone who wants to organize a trip while staying within 
 | 3 | **External data:** live weather from Open-Meteo, fetched by the server; forecasts only for dates the API covers (16 days) | `lib/weather.js`, `public/js/weather-view.js` |
 | 4 | **Search and filter:** by name, country or region, interest, travel style, maximum daily cost, plus sorting; done by the server | `GET /api/destinations`, `public/js/explore.js` |
 | 5 | **Data export:** download the itinerary and budget breakdown as a CSV file | `public/js/export.js` |
-| 6 | **Automated testing:** 63 tests with `npm test`, run by GitHub Actions on every push | `tests/`, `.github/workflows/test.yml` |
+| 6 | **Automated testing:** 71 tests with `npm test`, run by GitHub Actions on every push | `tests/`, `.github/workflows/test.yml` |
 
 ## Technology stack
 
@@ -277,7 +277,7 @@ sequenceDiagram
 npm test
 ```
 
-- **Automated tests:** 63 tests covering validation, routes, itinerary and budget math, CSV export
+- **Automated tests:** 71 tests covering validation, routes, itinerary and budget math, CSV export
   and weather (with a mocked Open-Meteo). They run in GitHub Actions on every push.
 - **Tests on the deployed site:** documented in [TESTING.md](TESTING.md) with the actual results.
 

@@ -74,11 +74,10 @@ The application uses plain HTML, CSS and JavaScript in `public/`, a Node.js/Expr
 ## 4. Testing
 
 I tested at three levels:
-- **Automated tests:** 63 tests with Node's built-in test runner. They cover validation, routes,
+- **Automated tests:** 71 tests with Node's built-in test runner. They cover validation, routes,
   itinerary and budget math, CSV output and the weather route with a simulated Open-Meteo failure. All
   pass locally and in GitHub Actions.
-- **Tests on the deployed site:** `TESTING.md` documents 34 tests executed against
-  https://trippilot1.vercel.app with their actual results. Examples:
+- **Tests on the deployed site:** `TESTING.md` records 35 passing deployment and UI checks, including local keyboard testing, and one pending real-phone check. Examples:
   - empty input, malformed JSON, a negative budget and 0 travelers return 400;
   - a 20 KB body returns 413;
   - the budget categories always add up to the total;

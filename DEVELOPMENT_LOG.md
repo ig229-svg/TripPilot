@@ -7,7 +7,7 @@ Only real events are recorded here.
 
 - **Claude Code (Claude Opus 5.5)** – used inside VS Code to scaffold and implement the project.
 - **Codex** – required by the professor (three successful prompts and one actual Codex error).
-  See the "Codex prompts" section at the end. These must be completed and recorded by the developer.
+  See "Codex usage" below for the exact prompts, results and corrections.
 
 ---
 
@@ -53,7 +53,7 @@ verify public URL and automatic redeploy.
 
 ## Codex prompts
 
-Moved to the end of this file ("Codex usage – to be completed by the developer").
+See "Codex usage" at the end of this file.
 ---
 
 ## Stage 1 – GitHub connection (2026-12-20)
@@ -398,3 +398,63 @@ error branches, geocoding lookup and successful response.
 Vercel reported deployment complete. The homepage, planner and health endpoint returned HTTP 200.
 Health reported TripPilot 1.2.0 with status `ok`. A live JSON `POST /api/plan` for two travelers
 from Newark to Rome returned HTTP 200, three itinerary days and an estimated total of $2,454.
+
+### Task 3 - Server validation tests
+
+Exact prompt
+
+```text
+Task 2 is confirmed. Please proceed with Task 3, the final Codex task.
+
+In tests/api.test.js, use the existing helpers in tests/helpers.js (validTrip, postPlan, futureDate) and the existing expectRejected helper to add tests for these four validation scenarios:
+
+1. Travelers sent as the string "2" must be rejected with HTTP 400 for the travelers field.
+2. A start date more than 730 days in the future must be rejected with HTTP 400 for startDate.
+3. Sending both days: 3 and an endDate that creates a 10-day trip must be rejected with HTTP 400 for endDate.
+4. Interests containing a number, [5], must be rejected with HTTP 400 for interests.
+
+Requirements:
+- Do not change lib/validation.js or other application code.
+- Preserve all Task 1 and Task 2 changes.
+- Run npm test. The expected total is 71 passing tests.
+- Temporarily change one expected field name to confirm the corresponding test fails, then restore it and rerun the complete test suite. Document this as intentional test verification, not an accidental Codex error.
+- Record my exact prompt, implementation, actual test results and any genuine errors in DEVELOPMENT_LOG.md.
+- Update relevant testing documentation.
+- Commit and push the changes.
+- Verify GitHub Actions and Vercel production deployment.
+- Confirm the working directory is clean.
+
+After completing Task 3, provide a consolidated final summary of all three Codex tasks, including the exact prompts, files changed, test results, genuine errors and corrections, GitHub commits, and deployment verification.
+
+Review the professor's original requirements in AGENTS.md and identify any remaining submission requirements. Do not fabricate evidence or mark unfinished requirements as completed.
+
+Do not implement any additional features. Stop after completing the final verification and summary.
+```
+
+Added four cases in `tests/api.test.js`. Each uses `validTrip()` and `expectRejected()`,
+which calls `postPlan()` and checks HTTP 400, "Validation failed" and the specific field.
+The server rejected the string "2" for `travelers`, `futureDate(731)` for `startDate`,
+three days with dates from `futureDate(10)` through `futureDate(19)` for `endDate`,
+and [5] for `interests`. No application code or earlier tests changed.
+
+Local `npm test` passed 67/67 before and 71/71 after adding the cases. For intentional
+verification I changed only the first new test's expected field to `budget` and ran
+`node --test --test-name-pattern="travelers as a string" tests/api.test.js`.
+The single test failed as intended (exit 1) with this assertion:
+
+```text
+expected an error for budget: [{"field":"travelers","message":"Number of travelers must be a whole number."}]
+```
+
+I restored `travelers` and reran the full suite. All 71 passed with zero failures or skips.
+This deliberate failure verified the field assertion. No accidental Task 3 implementation
+or test errors occurred. Git warned about Windows line-ending conversion.
+
+Updated the current test totals and reconciled the D-series summary against its 36 rows
+(35 passing, one pending). No historical test outcomes changed.
+
+**Genuine verification errors.** My PowerShell command to count tests by file failed with
+`$(subexpression) is missing the closing ')'.` A broad search for `test(` then counted a
+regular expression in `tests/logic.test.js` as a fourteenth test. Restricting the search to
+`^test(` found 13 declarations there, confirmed by running that file (13/13). The six file
+counts total 71. Neither issue affected the tests or the server.

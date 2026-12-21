@@ -6,7 +6,7 @@
 
 Status values: **Pass** (executed and matched the expected result) · **Fail** · **Pending** (not yet executed).
 
-**Summary:** 35 deployed/UI tests (D-01 – D-36) with 34 Pass and 1 Pending (D-33 real phone), plus 14 Stage 5 regression checks (S-01 – S-14), all Pass. 63 automated tests pass.
+**Summary:** 36 deployed/UI tests (D-01 – D-36) with 35 Pass and 1 Pending (D-33 real phone), plus 14 Stage 5 regression checks (S-01 – S-14), all Pass. 71 automated tests pass.
 Only tests that were actually executed are marked Pass or Fail.
 
 ## A. Local automated tests
@@ -17,7 +17,15 @@ Only tests that were actually executed are marked Pass or Fail.
 | 2026-12-21 | `npm test` (commit `89e224a`) | 63 tests, 63 passed, 0 failed |
 | 2026-12-21 | GitHub Actions "Tests" workflow on push of `89e224a` ([run](https://github.com/ig229-svg/TripPilot/actions/runs/50709161583)) | completed, conclusion: success |
 
-Files: `tests/health.test.js` (2), `tests/api.test.js` (36: validation and routes), `tests/logic.test.js` (13: itinerary and budget math), `tests/csv.test.js` (5: CSV export matches the plan), `tests/weather.test.js` (7: weather route with a mocked Open-Meteo, including failure → 503).
+Codex checks (2026-12-21 UTC)
+
+- Task 1 added four forecast boundary tests (63 to 67 passing). Task 2 retained 67 passing.
+- Task 3 added four HTTP 400 checks for a string traveler count, a start 731 days ahead,
+  three days conflicting with ten inclusive dates, and a numeric interest. All 71 tests passed.
+- Intentional check: expecting `budget` instead of `travelers` failed the targeted test.
+  After restoring `travelers`, `npm test` passed 71/71 with zero skips.
+
+Files: `tests/coverage.test.js` (4), `tests/health.test.js` (2), `tests/api.test.js` (40: validation and routes), `tests/logic.test.js` (13: itinerary and budget math), `tests/csv.test.js` (5: CSV export matches the plan), `tests/weather.test.js` (7: weather route with a mocked Open-Meteo, including failure → 503).
 
 ## B. Tests executed on the deployed Vercel application
 

@@ -11,7 +11,7 @@
 
 ## 1. Things only you can do (👤)
 
-- [ ] **Codex:** complete the 3 tasks in `docs/CODEX_TASKS.md`, and record the prompts and one real Codex
+- [x] **Codex:** complete the 3 tasks in `docs/CODEX_TASKS.md`, and record the prompts and one real Codex
       error in `DEVELOPMENT_LOG.md` ("Codex usage" section). Commit and push.
 - [ ] **Phone test (D-33):** open every page on your phone. In `TESTING.md`, set D-33 to Pass or Fail
       and add the phone model and what you saw.
@@ -72,7 +72,7 @@ Keep the others for the video or an appendix if the professor allows it.
 - [ ] Demo video link opens without logging in and the video is ≤ 5:00.
 - [ ] Report PDF is 2–3 pages, includes both URLs and the video link, and has no placeholders left.
 - [ ] Report mentions three Codex prompts and one real Codex error (only what really happened).
-- [ ] README has both URLs; TESTING.md has ≥ 12 deployed tests with actual results (currently 34 + 14).
+- [ ] README has both URLs; TESTING.md has ≥ 12 deployed tests with actual results (35 passing deployment/UI checks + 14 regression checks).
 - [ ] Submit everything Canvas asks for (URLs in the text box or comments, PDF uploaded) before
       **11:59 PM, Dec 21, 2026**.
 
@@ -80,7 +80,7 @@ Keep the others for the video or an appendix if the professor allows it.
 
 ```bash
 cd "Trip Pilot"
-git pull && npm test          # 63+ passed
+git pull && npm test          # 71 passed
 git status                    # nothing to commit
 ```
 
