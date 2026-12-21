@@ -189,7 +189,7 @@ select.input { appearance: none; -webkit-appearance: none; background-image: url
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--bg); color: var(--navy-700); white-space: nowrap; }
 .badge .icon { width: 14px; height: 14px; }
 .badge-teal { background: var(--teal-50); color: var(--teal-700); }
-.badge-glass { background: rgba(255, 255, 255, 0.16); color: #fff; backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.25); }
+.badge-glass { background: rgba(6, 20, 40, 0.5); color: #fff; backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.25); }
 .tag-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
 
 .alert { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; border: 1px solid; font-size: 0.95rem; }
@@ -410,7 +410,8 @@ select.input { appearance: none; -webkit-appearance: none; background-image: url
 
 /* 10. Explore ------------------------------------------------------------ */
 .filters { padding: 22px; display: grid; gap: 18px; }
-.filters-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 14px; align-items: end; }
+.filters-row { display: grid; grid-template-columns: minmax(200px, 1.6fr) 1fr 1fr 1.15fr auto; gap: 14px; align-items: end; }
+.filters .duration-toggle { min-height: 50px; align-items: center; }
 .filters-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .range-field { display: grid; gap: 6px; min-width: 260px; flex: 1; max-width: 420px; }
 .range-field .range-top { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; color: var(--ink); }
@@ -521,7 +522,10 @@ input[type="range"] { width: 100%; accent-color: var(--teal-600); height: 28px; 
   .container { width: min(100% - 32px, var(--container)); }
   .dest-grid, .saved-preview-list { grid-template-columns: 1fr; }
   .grid-2, .grid-3, .quick-plan .row { grid-template-columns: 1fr; }
-  .filters-row { grid-template-columns: 1fr 1fr; }
+  .filters-row { grid-template-columns: 1fr; }
+  .filters .duration-toggle { display: flex; }
+  .filters .duration-toggle button { flex: 1; }
+  .range-field { min-width: 0; max-width: none; flex: 1 1 100%; }
   .form-section, .form-footer { padding: 22px 18px; }
   .form-errors { margin: 18px 18px 0; }
   .form-footer .btn { width: 100%; }
