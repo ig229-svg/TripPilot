@@ -112,7 +112,7 @@ main { min-height: 60vh; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 40px; }
 .site-footer .brand { color: #fff; margin-bottom: 14px; }
 .site-footer .brand:hover { color: #fff; }
-.site-footer h4 { color: #fff; font-size: 0.95rem; margin-bottom: 14px; }
+.site-footer .footer-title { color: #fff; font-size: 0.95rem; margin-bottom: 14px; letter-spacing: 0; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .site-footer a { color: #b7c3d6; text-decoration: none; }
 .site-footer a:hover { color: var(--teal-500); }
@@ -391,6 +391,9 @@ select.input { appearance: none; -webkit-appearance: none; background-image: url
 .slot-cost { font-size: 0.85rem; font-weight: 700; color: var(--ink); white-space: nowrap; text-align: right; }
 .slot-cost small { display: block; font-weight: 500; color: var(--muted); font-size: 0.76rem; }
 .slot.travel .slot-title { color: var(--navy-700); }
+.day-attractions { margin: 0; font-size: 0.88rem; color: var(--text); display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; }
+.day-attractions .icon { width: 16px; height: 16px; color: var(--teal-600); margin-top: 3px; }
+.day-attractions b { color: var(--ink); }
 .dining-row { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 .dining-item { display: flex; gap: 8px; align-items: center; background: var(--amber-50); color: #7a3d06; border-radius: 10px; padding: 7px 11px; font-size: 0.85rem; }
 .dining-item .icon { width: 16px; height: 16px; }

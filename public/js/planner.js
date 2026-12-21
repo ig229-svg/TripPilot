@@ -249,6 +249,7 @@ function dayCard(day) {
     el('div', { className: 'day-main' },
       el('h4', {}, day.title),
       el('div', { className: 'slots' }, ['morning', 'afternoon', 'evening'].map((k) => slotRow(k, day[k]))),
+      day.attractions.length ? el('p', { className: 'day-attractions' }, icon('pin'), el('b', {}, 'Suggested attractions: '), day.attractions.join(' · ')) : null,
       el('div', { className: 'dining-row', 'aria-label': 'Suggested dining' },
         day.dining.map((meal) => el('span', { className: 'dining-item', title: meal.description || '' },
           icon('utensils'), el('b', {}, `${meal.meal}:`), ` ${meal.name} · ${money(meal.costPerPerson)} pp`))),

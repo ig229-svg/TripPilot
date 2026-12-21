@@ -23,9 +23,25 @@ const BODY_LIMIT = '10kb';
 // Hide the "X-Powered-By: Express" header (small security hardening).
 app.disable('x-powered-by');
 
-// Basic security headers for API responses and locally served pages.
+// Content Security Policy: scripts only from this site; fonts from Google Fonts; photos from
+// Unsplash; fetch() only to this server. Blocks injected scripts even if one slipped through.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: https://images.unsplash.com",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
+// Security headers for API responses and pages.
 app.use((req, res, next) => {
   res.set({
+    'Content-Security-Policy': CSP,
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
