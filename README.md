@@ -91,6 +91,7 @@ TripPilot/
 │   └── weather.js          Open-Meteo weather
 ├── tests/                  automated tests
 ├── .github/workflows/      GitHub Actions
+├── docs/                   report draft, demo script, Codex tasks, submission checklist
 ├── server.js               Express entry point
 ├── vercel.json, package.json, .env.example, .gitignore
 └── AGENTS.md, README.md, TESTING.md, DEVELOPMENT_LOG.md, RUBRIC_CHECKLIST.md
@@ -185,7 +186,7 @@ Errors use one format:
 **Security:**
 - All user and server text is inserted into the page with `textContent`, never `innerHTML`.
 - CSV cells that start with `=`, `+`, `-` or `@` are escaped so spreadsheet apps don't treat them as formulas.
-- The server sends security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`).
+- The server sends security headers: a Content-Security-Policy (scripts and API calls only from this site), `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy`.
 
 ## How the estimates are calculated
 
@@ -215,6 +216,16 @@ npm test
 - **Automated tests:** 63 tests covering validation, routes, itinerary and budget math, CSV export
   and weather (with a mocked Open-Meteo). They run in GitHub Actions on every push.
 - **Tests on the deployed site:** documented in [TESTING.md](TESTING.md) with the actual results.
+
+## Project documentation
+
+| File | Contents |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Proposal, requirements, development rules, plan |
+| [TESTING.md](TESTING.md) | Test cases with actual results (local, deployed, Stage 5 regression) |
+| [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) | Milestones, decisions, problems and fixes, prompts, AI usage |
+| [RUBRIC_CHECKLIST.md](RUBRIC_CHECKLIST.md) | Grading categories and requirement review |
+| [docs/](docs/) | Report draft, demo video script, Codex tasks, submission checklist |
 
 ## Limitations
 

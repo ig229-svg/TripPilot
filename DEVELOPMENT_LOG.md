@@ -51,18 +51,9 @@ verify public URL and automatic redeploy.
 
 ---
 
-## Codex prompts (to be completed by the developer)
+## Codex prompts
 
-The professor requires three successful Codex prompts and one actual error made by Codex.
-Suggested real tasks you can do with Codex on this repository (record what actually happens):
-
-| # | Suggested prompt for Codex | Actual result (fill in) | Successful? |
-|---|---|---|---|
-| 1 | _To be suggested after Stage 2 (e.g., add a test for a validation rule)_ | | |
-| 2 | | | |
-| 3 | | | |
-| Error | Describe a real Codex mistake, how you noticed it and how it was fixed | | |
-
+Moved to the end of this file ("Codex usage – to be completed by the developer").
 ---
 
 ## Stage 1 – GitHub connection (2026-12-20)
@@ -251,3 +242,82 @@ Actual results:
 - Production tests D-23 – D-34 executed with headless Chrome and curl (see `TESTING.md`). The
   "reopen browser" test restarted the browser process with the same profile.
 - Still to be done manually by the developer: real-phone check (D-33), keyboard navigation (D-35).
+
+
+---
+
+## Stage 5 – Final QA (2026-12-21)
+
+Regression and quality checks (details in `TESTING.md`, section D):
+- **Automated:** `npm test` 63/63; GitHub Actions success on every Stage 5 push.
+- **API regression on production:** 50 scripted requests. The first run reported 49/50: my own test
+  expected 7 results for the search "united", but 8 is correct (6 U.S. destinations plus the United
+  Kingdom and the United Arab Emirates). After correcting the expectation: 50/50.
+- **Browser audit** of every page and the full flow: no console errors, no broken links or images, no
+  missing alt text, labels or button names, and no duplicate ids.
+- **Keyboard test** with real key events: logical Tab order, Space toggles interests, Enter submits,
+  the mobile menu opens by keyboard.
+- **Security:** no secrets in Git history, `npm audit` reports 0 vulnerabilities, XSS attempts
+  rejected or shown as text, and both GitHub and Vercel are public without login.
+
+Problems found and fixed in Stage 5:
+1. **No Content-Security-Policy** on pages → added a CSP in `server.js` (`script-src 'self'`,
+   `connect-src 'self'`, fonts from Google, images from Unsplash). Verified: no CSP violations in the
+   console.
+2. **Heading levels skipped** on every page (footer `h4` directly after `h2`; Explore cards `h3` after
+   the page `h1`) → footer titles are now `h2`; Explore has a visually hidden `h2`.
+3. **Contrast:** white text on the teal buttons was 3.74:1 (WCAG AA needs 4.5:1) → buttons and section
+   labels use the darker teal (5.21:1). The first version of this fix made the hero label dark on a
+   dark photo; I noticed it in a screenshot and gave the hero label its own light color.
+4. **Requirement gap:** each day must list "suggested attractions". They were only visible as activity
+   titles, so a "Suggested attractions:" line was added to every day card.
+
+Final production check: commit `728beb0` deployed automatically (GitHub status "Deployment has
+completed"), and the new stylesheet is served by https://trippilot1.vercel.app/.
+
+---
+
+## Prompts used during development (Claude Code)
+
+The developer's own prompts to Claude Code in VS Code, in order (summarized):
+1. **Master prompt:** "TripPilot – Full-Stack Web Application Development". The full specification:
+   stack, rules, design, sections, validation, stages, testing, documentation, report and demo.
+2. "Connect the existing local TripPilot repository to … GitHub … verify that the Git repository root is
+   the Trip Pilot project folder and not my Windows home directory … Do not force-push."
+3. "Complete the Stage 1 verification … make a small meaningful change … verify that Vercel
+   automatically redeploys … proceed directly to Stage 2."
+4. "Vercel was incorrectly connected to ig229-svg/trippilot1 instead of ig229-svg/TripPilot … verify
+   automatic deployment … proceed to Stage 3."
+5. "Stage 3 confirmed. Please proceed with Stage 4" (saved trips, statistics, search and filter, CSV,
+   weather).
+6. "Stage 4 confirmed. Please proceed with Stages 5 and 6" (final QA and submission preparation).
+
+### A real AI mistake caught during development (Claude Code, not Codex)
+
+At the start of Stage 4, the Claude Code agent's own headless-Chrome screenshot helper (a development
+tool kept outside the repository) **hung** and had to be stopped. It closed its DevTools connection
+before sending the `Browser.close` command, so the script waited forever. Diagnosed from the stuck
+background task; fixed by sending `Browser.close` first, with a timeout. In Stage 5, the agent also
+wrote a production check script (outside the repository) with a wrong expected value (7 instead of 8 results for "united"); the
+failing run revealed it and the expectation was corrected. These are **Claude** errors. The
+professor's requirement asks for a **Codex** error, which must come from your own Codex session
+(below).
+
+---
+
+## Codex usage – to be completed by the developer
+
+The professor requires **three successful Codex prompts and one actual error made by Codex**. These have
+**not** been done yet; nothing below may be filled in until it really happens. Suggested tasks are in
+`docs/CODEX_TASKS.md`.
+
+| # | Date | Prompt given to Codex (copy exactly) | What Codex changed (files) | How you verified it (`npm test`, browser) | Result |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+
+**Actual Codex error** (describe what Codex got wrong, how you noticed, the error message or wrong
+output, and how it was fixed):
+
+> _(to be written by the developer after it happens)_
