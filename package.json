@@ -1,0 +1,20 @@
+{
+  "name": "trippilot",
+  "version": "1.0.0",
+  "description": "TripPilot – Smart Travel Planner. Generates personalized itineraries and estimated budgets with an Express API and a vanilla HTML/CSS/JS front end.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "Israel Gutierrez",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
