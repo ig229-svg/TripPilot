@@ -469,6 +469,22 @@ input[type="range"] { width: 100%; accent-color: var(--teal-600); height: 28px; 
 @media (max-width: 860px) { .stats-tiles { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 380px) { .stats-tiles { grid-template-columns: 1fr; } }
 
+/* Weather panel */
+.weather-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; margin-top: 16px; }
+.weather-card { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 16px 10px; border-radius: 14px; background: linear-gradient(180deg, var(--blue-50), #fff); border: 1px solid var(--line); }
+.weather-card .w-date { font-size: 0.8rem; font-weight: 700; color: var(--navy-700); }
+.weather-card .w-icon { width: 34px; height: 34px; color: var(--teal-600); margin: 4px 0; }
+.weather-card .w-cond { font-size: 0.85rem; color: var(--ink); font-weight: 600; }
+.weather-card .w-temp { font-size: 0.9rem; color: var(--muted); }
+.weather-card .w-temp b { color: var(--ink); font-size: 1.05rem; }
+.weather-card .w-rain { font-size: 0.76rem; color: var(--blue-700); display: inline-flex; gap: 4px; align-items: center; }
+.weather-card .w-rain .icon { width: 13px; height: 13px; }
+.weather-card.compact { opacity: 0.85; background: var(--bg); }
+.weather-subhead { margin: 22px 0 0; font-size: 0.98rem; color: var(--muted); }
+.day-side .day-weather { margin-top: 8px; display: inline-flex; gap: 4px; white-space: nowrap; align-items: center; justify-content: center; font-size: 0.82rem; color: #cfe9ff; background: rgba(255, 255, 255, 0.08); border-radius: 999px; padding: 4px 8px; }
+.day-side .day-weather .icon { width: 16px; height: 16px; color: #5eead4; }
+#extra-panels:empty { display: none; }
+
 /* 12. Utilities & animation --------------------------------------------- */
 .hidden, [hidden] { display: none !important; }
 .text-muted { color: var(--muted); }
@@ -531,9 +547,11 @@ input[type="range"] { width: 100%; accent-color: var(--teal-600); height: 28px; 
   .form-footer .btn { width: 100%; }
   .panel { padding: 20px 18px; }
   .day-card { grid-template-columns: 1fr; }
-  .day-side { grid-template-columns: auto auto 1fr auto; align-items: center; text-align: left; gap: 10px; padding: 14px 18px; }
+  .day-side { display: flex; flex-wrap: wrap; align-items: center; text-align: left; gap: 6px 10px; padding: 14px 18px; }
+  .day-side .day-cost { margin-left: auto !important; }
   .day-side .day-date { font-size: 1.3rem; }
   .day-side .day-cost { margin: 0; padding: 0; border: 0; text-align: right; }
+  .day-side .day-weather { margin: 0; }
   .day-main { padding: 18px; }
   .slot { grid-template-columns: 1fr auto; }
   .slot-time { grid-column: 1 / -1; }

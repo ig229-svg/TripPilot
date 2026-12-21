@@ -11,9 +11,10 @@ const express = require('express');
 const { version } = require('./package.json');
 const { INTERESTS, ACCOMMODATIONS, STYLES, REGIONS, LIMITS } = require('./lib/constants');
 const { getDestination, searchDestinations, toPublic } = require('./lib/destinations');
-const { validatePlanInput, validateDestinationQuery } = require('./lib/validation');
+const { validatePlanInput, validateDestinationQuery, validateWeatherQuery } = require('./lib/validation');
 const { geocodeCity } = require('./lib/transport');
 const { buildPlan } = require('./lib/plan');
+const weather = require('./lib/weather');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -95,6 +96,34 @@ app.post('/api/plan', async (req, res, next) => {
     res.json(buildPlan(input, dest, origin));
   } catch (err) {
     next(err);
+  }
+});
+
+// GET /api/weather?destination=rome[&start=YYYY-MM-DD&days=5]
+// Fetches the daily forecast from Open-Meteo on the server. If the service fails, responds 503
+// with a JSON error; the itinerary (POST /api/plan) never depends on this route.
+app.get('/api/weather', async (req, res) => {
+  const result = validateWeatherQuery(req.query);
+  if (!result.valid) {
+    return sendError(res, 400, 'Invalid query', result.errors.map((e) => e.message).join(' '), result.errors);
+  }
+  const { destination, start, days } = result.value;
+  const dest = getDestination(destination);
+  try {
+    const forecast = await weather.getForecast(dest);
+    const body = {
+      destination: { id: dest.id, name: dest.name, country: dest.country },
+      source: 'Open-Meteo',
+      units: { temperature: '°F', precipitation: '%' },
+      timezone: forecast.timezone,
+      forecast: forecast.days,
+    };
+    if (start) body.trip = weather.tripCoverage(forecast.days, start, days || 1);
+    res.set('Cache-Control', 'public, max-age=900');
+    res.json(body);
+  } catch (err) {
+    if (!(err instanceof weather.WeatherError)) console.error(err);
+    sendError(res, 503, 'Weather unavailable', `Weather data is temporarily unavailable. ${err instanceof weather.WeatherError ? err.message : ''} Your itinerary is not affected.`.trim());
   }
 });
 

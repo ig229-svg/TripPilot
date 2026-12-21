@@ -12,6 +12,7 @@ import { api, ApiError, el, icon, money, formatDate, todayISO, addDaysISO, toast
 import { renderBudget } from './budget-view.js';
 import { renderStats } from './stats-view.js';
 import { downloadCsv } from './export.js';
+import { loadWeather } from './weather-view.js';
 import { saveTrip, updateTrip, getTrip, StorageError } from './storage.js';
 
 const form = document.getElementById('planner-form');
@@ -238,11 +239,12 @@ function dayCard(day) {
   const weekday = dateObj.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
   const month = dateObj.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
 
-  return el('article', { className: 'card day-card reveal visible' },
+  return el('article', { className: 'card day-card reveal visible', dataset: { date: day.date } },
     el('div', { className: 'day-side' },
       el('span', { className: 'day-num' }, `Day ${day.day}`),
       el('span', { className: 'day-date' }, String(d)),
       el('span', { className: 'day-month' }, `${weekday}, ${month}`),
+      el('span', { className: 'day-weather', hidden: true }),
       el('div', { className: 'day-cost' }, 'Est. day cost', el('strong', {}, money(day.costs.total)))),
     el('div', { className: 'day-main' },
       el('h4', {}, day.title),
@@ -372,6 +374,8 @@ function renderPlan(plan, { scroll = true } = {}) {
     itinerary,
     el('p', { className: 'disclaimer' }, icon('info'), plan.disclaimer));
   resultsEl.hidden = false;
+  // Weather loads separately: a slow or failed weather request never blocks the itinerary.
+  loadWeather(document.getElementById('extra-panels'), plan);
   if (scroll) {
     resultsEl.focus({ preventScroll: true });
     resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
