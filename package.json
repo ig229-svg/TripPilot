@@ -1,6 +1,6 @@
 {
   "name": "trippilot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "TripPilot – Smart Travel Planner. Generates personalized itineraries and estimated budgets with an Express API and a vanilla HTML/CSS/JS front end.",
   "main": "server.js",
   "scripts": {
