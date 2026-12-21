@@ -81,7 +81,7 @@ On Vercel, `server.js` exports the Express `app`, which runs as a serverless fun
 | GET | `/api/destinations` | Destination list with optional validated filters |
 | GET | `/api/destinations/:id` | One destination |
 | POST | `/api/plan` | Validate trip input; return itinerary + budget |
-| GET | `/api/weather?destination=id` | Forecast from Open-Meteo via the server |
+| GET | `/api/weather?destination=id[&start=YYYY-MM-DD&days=n]` | Forecast from Open-Meteo via the server, with trip coverage |
 
 ## 7. Useful Commands
 

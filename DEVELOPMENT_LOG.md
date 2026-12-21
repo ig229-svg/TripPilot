@@ -194,3 +194,60 @@ Problems found and fixed:
 
 Deployed verification (production): all pages, CSS, JS modules and icons return 200; planner flow
 works end-to-end (D-17); UI shows server rejection (D-18); D-19 – D-22 pass. `npm test`: 51/51.
+
+---
+
+## Stage 4 – Advanced features (2026-12-21)
+
+Implemented in the required order, one commit each:
+
+| Order | Feature | Commit | Main files |
+|---|---|---|---|
+| 1 | Browser storage: save, view, rename, edit & regenerate, delete | `8196d89` | `public/js/storage.js`, `public/saved.html`, `public/js/saved.js`, `planner.js`, `home.js` |
+| 2 | Statistics and interactive charts | `eb318b1` | `public/js/stats-view.js` |
+| 3 | Search, filter and sort (server-side) | `f723e83` | `public/js/explore.js` |
+| 4 | CSV export | `d049e33` | `public/js/export.js`, `tests/csv.test.js` |
+| 5 | Live weather (Open-Meteo, server-side) | `9273879` | `lib/weather.js`, `server.js`, `public/js/weather-view.js`, `tests/weather.test.js` |
+| 6 | Automated tests in GitHub Actions (optional) | `89e224a` | `.github/workflows/test.yml` |
+
+Technical decisions:
+- **LocalStorage format:** one key `trippilot.savedTrips.v1` holding an array of
+  `{ id, name, savedAt, updatedAt, request, plan }`. The request is kept so a trip can be edited and
+  regenerated, and the plan so it opens instantly without calling the server. Reading ignores corrupted
+  data instead of crashing. A full storage quota or disabled storage gives a readable message. The nav
+  badge updates across tabs through the `storage` event.
+- **Saved trip names** are user text, so they are shown with `textContent`. Test: renaming a trip to
+  `Spring break <b>Lima</b>` displayed the tags literally (`&lt;b&gt;` in the HTML).
+- **Statistics** reuse the server's numbers; the browser only derives ratios and extremes from them.
+  The bar chart is plain SVG with keyboard-focusable bars.
+- **Filtering on the server** (`/api/destinations`) shows validated query handling; an `AbortController`
+  cancels outdated requests while typing; filters are mirrored in the URL.
+- **CSV:** pure function `buildCsv()` (unit-tested by parsing the CSV back), RFC 4180 quoting,
+  formula-injection guard, UTF-8 BOM so Excel shows "Cancún" correctly.
+- **Weather:** fetched by the server (4 s timeout, 30-minute in-memory cache). Trip dates are matched
+  against the 16-day window: `full`, `partial` or `unavailable`. No forecast is ever invented. Weather is
+  requested separately from `/api/plan`, so its failure cannot break the itinerary.
+
+Problems encountered and fixed:
+1. **Screenshot script hung** after closing its connection before sending `Browser.close`
+   (development tool only). Fixed the order and added a timeout.
+2. **Phone layout overflow:** at 390 px the page became wider than the screen once the statistics
+   table (min-width 520 px) was added. Grid items default to `min-width: auto`, so the table widened its
+   column. Fixed with `min-width: 0` on results grid items; afterwards page width equaled screen width at
+   360/390/768 px.
+3. **Chart tooltip stale** after toggling a category; it now re-renders the selected day.
+4. **Explore filters:** "Lowest daily cost" was cut off on desktop and dropdowns were squeezed on phones;
+   adjusted the grid columns.
+5. **CSV tests failed** with `SyntaxError: Unexpected token 'export'`: `package.json` had
+   `"type": "commonjs"`, so Node treated the browser ES module as CommonJS. Removed the field (Node 22.12+
+   detects module syntax) and set `engines.node` to `>=22.12`. Result: 56/56 tests passed.
+6. **Misleading weather error:** when the weather request was blocked, the message said "Could not reach
+   the TripPilot server". Reworded to "The weather request could not be completed…".
+7. **Attribution correction:** the icon sprite comment said the icons were drawn for this project; most
+   paths are based on Lucide, so the comment and README now credit Lucide (ISC license).
+
+Actual results:
+- `npm test`: **63 passed, 0 failed**. GitHub Actions "Tests" run for `89e224a`: **success**.
+- Production tests D-23 – D-34 executed with headless Chrome and curl (see `TESTING.md`). The
+  "reopen browser" test restarted the browser process with the same profile.
+- Still to be done manually by the developer: real-phone check (D-33), keyboard navigation (D-35).
