@@ -10,6 +10,7 @@
  */
 import { api, ApiError, el, icon, money, formatDate, todayISO, addDaysISO, toast, INTEREST_ICONS, INTEREST_LABELS } from './app.js';
 import { renderBudget } from './budget-view.js';
+import { renderStats } from './stats-view.js';
 import { saveTrip, updateTrip, getTrip, StorageError } from './storage.js';
 
 const form = document.getElementById('planner-form');
@@ -367,6 +368,7 @@ function renderPlan(plan, { scroll = true } = {}) {
     warningsBlock(plan),
     suggestionsBlock(plan),
     renderBudget(plan),
+    renderStats(plan),
     el('div', { id: 'extra-panels' }),
     itinerary,
     el('p', { className: 'disclaimer' }, icon('info'), plan.disclaimer));
