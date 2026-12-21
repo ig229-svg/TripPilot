@@ -11,6 +11,7 @@
 import { api, ApiError, el, icon, money, formatDate, todayISO, addDaysISO, toast, INTEREST_ICONS, INTEREST_LABELS } from './app.js';
 import { renderBudget } from './budget-view.js';
 import { renderStats } from './stats-view.js';
+import { downloadCsv } from './export.js';
 import { saveTrip, updateTrip, getTrip, StorageError } from './storage.js';
 
 const form = document.getElementById('planner-form');
@@ -290,8 +291,6 @@ function applySuggestion(changes) {
   generate();
 }
 
-/** Extra banner buttons added by other modules (e.g. CSV export). Each item: (currentPlan) => element. */
-export const bannerActions = [];
 
 /* ---------- Saving (LocalStorage) ---------- */
 
@@ -336,7 +335,7 @@ function renderPlan(plan, { scroll = true } = {}) {
   const t = plan.trip;
   const actions = el('div', { className: 'trip-actions' },
     saveActions(),
-    bannerActions.map((make) => make(currentPlan)),
+    el('button', { className: 'btn btn-glass btn-sm', type: 'button', onclick: onDownload }, icon('download'), 'Download CSV'),
     el('button', { className: 'btn btn-glass btn-sm', type: 'button', onclick: editPreferences }, icon('pencil'), 'Edit preferences'),
     el('button', { className: 'btn btn-glass btn-sm', type: 'button', onclick: newTrip }, icon('refresh'), 'New trip'));
 
@@ -389,6 +388,12 @@ export function showPlan(request, plan, options) {
 
 export function getCurrentPlan() {
   return currentPlan;
+}
+
+function onDownload() {
+  const saved = editingTripId ? getTrip(editingTripId) : null;
+  downloadCsv(currentPlan.plan, saved ? saved.name : '');
+  toast('CSV downloaded.');
 }
 
 function editPreferences() {

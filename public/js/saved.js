@@ -3,12 +3,10 @@
  */
 import { el, icon, money, formatDate, toast } from './app.js';
 import { listTrips, renameTrip, deleteTrip, StorageError, NAME_MAX } from './storage.js';
+import { downloadCsv } from './export.js';
 
 const toolbar = document.getElementById('saved-toolbar');
 const grid = document.getElementById('saved-grid');
-
-/** Extra card buttons added by other modules (e.g. CSV export). Each item: (trip) => element. */
-export const cardActions = [];
 
 let sortBy = 'newest';
 
@@ -100,7 +98,7 @@ function tripCard(trip) {
       el('a', { className: 'btn btn-primary btn-sm', href: `/planner.html?trip=${encodeURIComponent(trip.id)}` }, icon('arrow-right'), 'View'),
       el('a', { className: 'btn btn-outline btn-sm', href: `/planner.html?trip=${encodeURIComponent(trip.id)}&edit=1` }, icon('refresh'), 'Edit & regenerate'),
       el('button', { className: 'btn btn-outline btn-sm', type: 'button', onclick: startRename }, icon('pencil'), 'Rename'),
-      cardActions.map((make) => make(trip)),
+      el('button', { className: 'btn btn-outline btn-sm', type: 'button', onclick: () => { downloadCsv(trip.plan, trip.name); toast('CSV downloaded.'); } }, icon('download'), 'CSV'),
       el('button', { className: 'btn btn-danger btn-sm', type: 'button', onclick: onDelete, 'aria-label': `Delete ${trip.name}` }, icon('trash'), 'Delete')));
 
   return el('article', { className: 'card saved-card fade-up' },
