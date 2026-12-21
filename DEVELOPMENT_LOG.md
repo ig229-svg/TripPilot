@@ -156,3 +156,41 @@ connection to be fixed (see Stage 1 verification).
 - **Stage 2 on production:** 16 deployed tests executed with `curl` (D-01 – D-16 in `TESTING.md`), all
   passed. Geocoding of the departure city works on Vercel ("Newark, NJ" → "Newark, New Jersey,
   United States").
+
+---
+
+## Stage 3 – Core application UI (2026-12-21, commit `f516a81`)
+
+Work done:
+- Pages: `index.html` (hero + quick start, highlights, featured destinations, how it works, CTA),
+  `planner.html` (5-step form + results), `explore.html` (all destinations, details, price toggle).
+- JS (ES modules, no frameworks): `app.js` (API helper, safe `el()` DOM builder, formatting, toasts,
+  mobile menu), `cards.js`, `home.js`, `planner.js`, `budget-view.js` (SVG donut chart), `explore.js`.
+- `css/styles.css`: white/navy/teal design system, Plus Jakarta Sans, skeleton loaders, responsive
+  breakpoints at 1080/860/640/380 px, visible focus rings, reduced-motion support.
+- `img/icons.svg` sprite and `favicon.svg`.
+
+Technical decisions:
+- **XSS prevention:** every dynamic value is inserted with `textContent` through `el()`; the code never
+  assigns user or server data to `innerHTML`.
+- **Server-side numbers only:** the browser just displays the server's totals; it does not recalculate.
+- **Client checks are a convenience:** `planner.js` sends what the user typed (numbers as numbers, empty
+  fields as `null`), so removing an HTML `min` attribute in DevTools lets the request reach the
+  server, which rejects it.
+- **Suggestion buttons** apply the server's suggested change to the form and regenerate.
+- Visual QA used a small headless-Chrome script (DevTools Protocol, kept outside the repository) to take
+  screenshots at 1366×860 and 390×844.
+
+Problems found and fixed:
+1. Nav "Plan a trip" button text was dark on teal (low contrast): `.nav a` color overrode
+   `.btn-primary`. Fixed with a more specific rule.
+2. Donut colors: CSS variables do not work reliably in SVG presentation attributes → set via `style`.
+3. Server error box was filled but not visible: the page stayed scrolled at the loading skeleton
+   (`window.scrollY` = 1509, error box at −1155 px). Cause: the smooth scroll to the skeleton kept running
+   and `html { scroll-behavior: smooth }` made `behavior: 'auto'` smooth too. Fixed by removing the
+   skeleton scroll and using `behavior: 'instant'` for errors (after fix: scrollY 0, box at 354 px).
+4. Explore: the result count overlapped the dark page header (unreadable). Fixed with a controls card.
+5. Field misalignment between Departure city and Destination (grid rows stretched) → `align-content: start`.
+
+Deployed verification (production): all pages, CSS, JS modules and icons return 200; planner flow
+works end-to-end (D-17); UI shows server rejection (D-18); D-19 – D-22 pass. `npm test`: 51/51.
