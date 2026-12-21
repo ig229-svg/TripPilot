@@ -347,3 +347,44 @@ During verification Codex called `Substring(0,100)` on the short health response
 reported "Index and length must refer to a location within the string." The HTTP request
 succeeded, but the command failed to display its body. Codex reran the check using the full
 response and parsed the JSON to confirm `status` was `ok`. No application fix was needed.
+
+### Task 2 – Document the itinerary request
+
+Exact prompt
+
+```text
+Task 1 is confirmed. Please proceed with Task 2 only.
+
+Read `public/js/planner.js` (`generate()`), `public/js/app.js` (`api()`), `server.js` (`app.post('/api/plan')`), `lib/validation.js` (`validatePlanInput`), `lib/transport.js`, `lib/itinerary.js` and `lib/plan.js`.
+
+Add a section titled "Request flow" to README.md that explains, in eight numbered steps, what happens from clicking "Generate itinerary" until the results are displayed.
+
+Name the actual file and function responsible for each step and explain the HTTP error status codes 400, 413 and 415.
+
+Add a Mermaid sequenceDiagram with Browser, Express server, validation and Open-Meteo Geocoding.
+
+Requirements:
+- Verify that every referenced file and function actually exists.
+- Do not change application code.
+- Preserve all Task 1 changes.
+- Run npm test and confirm all 67 existing tests still pass.
+- Record my exact prompt, your changes, verification results and any genuine errors in DEVELOPMENT_LOG.md.
+- Commit and push the changes.
+- Verify GitHub Actions and Vercel deployment.
+- Verify the Mermaid diagram on GitHub if possible; otherwise identify this as a manual verification step.
+
+Stop after Task 2 and provide a detailed summary suitable for my university project submission.
+```
+
+Added eight steps and a Mermaid sequence diagram under **Request flow** in `README.md`.
+Traced the submit listener through server validation, geocoding, itinerary and budget
+calculations, and rendering. Explained the two causes of HTTP 400 and the 413 and 415 responses.
+
+Before and after the README edit, `npm test` passed all 67 tests with zero failures or skips,
+including the four Task 1 cases. No application or test files changed.
+
+**Codex verification error.** The first PowerShell check stopped with `Step count`. I used
+`.Split()` with a heading string that Windows PowerShell treated as individual separator
+characters, truncating the section. I switched to `-split` with the complete heading.
+The corrected check found steps 1 through 8 and verified the named project functions and
+class against their source files. Git also warned about automatic LF to CRLF conversion.

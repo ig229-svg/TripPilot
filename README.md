@@ -188,6 +188,70 @@ Errors use one format:
 - CSV cells that start with `=`, `+`, `-` or `@` are escaped so spreadsheet apps don't treat them as formulas.
 - The server sends security headers: a Content-Security-Policy (scripts and API calls only from this site), `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy`.
 
+## Request flow
+
+1. **Check the form.** Clicking **Generate itinerary** submits the form. In `public/js/planner.js`,
+   the submit listener prevents a page reload and calls `generate()`. It collects the inputs with
+   `readForm()` and runs `clientCheck()`. If any checks fail, `showErrors()` displays the problems
+   and the browser sends no request.
+2. **Send the trip.** In `public/js/planner.js`, `generate()` calls `setLoading(true)` to disable
+   the button and show progress. In `public/js/app.js`, `api()` serializes the trip and uses
+   `fetch()` to send `POST /api/plan` with `Content-Type: application/json`.
+3. **Check the request body.** In `server.js`, `express.json()` parses JSON before the route runs.
+   The error handler uses `sendError()` to return **400 Bad Request** for malformed JSON or
+   **413 Payload Too Large** for JSON over 10 KB. The `app.post('/api/plan', …)` handler returns
+   **415 Unsupported Media Type** if `req.is('application/json')` fails.
+4. **Validate the trip.** In `lib/validation.js`, `validatePlanInput()` independently checks
+   required fields, types, dates, ranges and allowed choices. It converts a return date into an
+   inclusive day count. If validation fails, the route in `server.js` returns **400 Bad Request**
+   with field details. Otherwise it uses the cleaned values.
+5. **Locate both cities.** The route calls `getDestination()` in `lib/destinations.js` for the
+   destination record and awaits `geocodeCity()` in `lib/transport.js` for the departure city.
+   If Open-Meteo Geocoding finds no match, times out or is offline, planning continues with
+   a fallback fare estimate.
+6. **Build the daily schedule.** In `lib/plan.js`, `buildPlan()` calls `calculate()`, which starts
+   with `generateItinerary()` in `lib/itinerary.js`. It ranks activities by interests and travel
+   style, schedules them around arrival and departure, adds meals and estimates daily costs.
+7. **Calculate and return the budget.** In `lib/plan.js`, `calculate()` calls `estimateTransport()`
+   in `lib/transport.js` for a distance-based or fallback estimate. Then `summarizeBudget()` in
+   `lib/budget.js` combines transportation and daily costs. In `lib/plan.js`, `buildPlan()` adds
+   warnings and calls `buildSuggestions()` if the trip exceeds the budget. The route in `server.js`
+   returns the complete plan as JSON with HTTP 200 using `res.json()`.
+8. **Display the result.** In `public/js/app.js`, `api()` parses the response. In
+   `public/js/planner.js`, `generate()` stores the plan and calls `renderPlan()` to show the
+   itinerary, estimated budget, statistics and any warnings or suggestions. Weather loads
+   separately. For HTTP errors, `api()` throws an `ApiError` and `generate()` calls `showErrors()`
+   with field details when available. The button becomes active again in either case.
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant S as Express server
+    participant V as Validation
+    participant G as Open-Meteo Geocoding
+    B->>B: Read and check the form
+    B->>S: POST /api/plan after local checks pass
+    alt Malformed JSON, oversized JSON or wrong media type
+        S-->>B: 400, 413 or 415
+    else JSON parsed
+        S->>V: validatePlanInput(body)
+        alt Invalid trip
+            V-->>S: Field errors
+            S-->>B: 400 with details
+        else Valid trip
+            V-->>S: Cleaned inputs
+            S->>S: Look up destination
+            opt Geocoding enabled
+                S->>G: Search for departure city
+                G-->>S: City coordinates or no match
+            end
+            S->>S: Build itinerary and estimate costs
+            S-->>B: 200 with plan and budget
+            B->>B: Render results and load weather separately
+        end
+    end
+```
+
 ## How the estimates are calculated
 
 - **Transportation:** the departure city is located with Open-Meteo Geocoding, and the great-circle
