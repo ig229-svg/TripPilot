@@ -388,3 +388,13 @@ including the four Task 1 cases. No application or test files changed.
 characters, truncating the section. I switched to `-split` with the complete heading.
 The corrected check found steps 1 through 8 and verified the named project functions and
 class against their source files. Git also warned about automatic LF to CRLF conversion.
+
+#### Published verification
+
+For [commit ffbdf51](https://github.com/ig229-svg/TripPilot/blob/ffbdf51/README.md#request-flow),
+headless Chrome confirmed that GitHub rendered the Mermaid diagram as an SVG containing the
+error branches, geocoding lookup and successful response.
+[GitHub Actions](https://github.com/ig229-svg/TripPilot/actions/runs/50714835990) passed and
+Vercel reported deployment complete. The homepage, planner and health endpoint returned HTTP 200.
+Health reported TripPilot 1.2.0 with status `ok`. A live JSON `POST /api/plan` for two travelers
+from Newark to Rome returned HTTP 200, three itinerary days and an estimated total of $2,454.
