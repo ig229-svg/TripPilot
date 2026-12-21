@@ -9,18 +9,41 @@
 const path = require('path');
 const express = require('express');
 const { version } = require('./package.json');
+const { INTERESTS, ACCOMMODATIONS, STYLES, REGIONS, LIMITS } = require('./lib/constants');
+const { getDestination, searchDestinations, toPublic } = require('./lib/destinations');
+const { validatePlanInput, validateDestinationQuery } = require('./lib/validation');
+const { geocodeCity } = require('./lib/transport');
+const { buildPlan } = require('./lib/plan');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const BODY_LIMIT = '10kb';
 
 // Hide the "X-Powered-By: Express" header (small security hardening).
 app.disable('x-powered-by');
 
+// Basic security headers for API responses and locally served pages.
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+  });
+  next();
+});
+
 // Parse JSON bodies. The small limit means oversized bodies are rejected with 413.
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: BODY_LIMIT }));
 
 // Serve the front end (HTML, CSS, JS) from the public folder.
 app.use(express.static(path.join(__dirname, 'public')));
+
+/** Sends a consistent JSON error: { error, message, details? } */
+function sendError(res, status, error, message, details) {
+  const body = { error, message };
+  if (details) body.details = details;
+  return res.status(status).json(body);
+}
 
 // ---- API routes -----------------------------------------------------------
 
@@ -34,22 +57,63 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// GET /api/options – allowed values for the planner form (single source of truth).
+app.get('/api/options', (req, res) => {
+  res.json({ interests: INTERESTS, accommodations: ACCOMMODATIONS, styles: STYLES, regions: REGIONS, limits: LIMITS });
+});
+
+// GET /api/destinations?q=&region=&interest=&style=&maxDaily=&sort=
+app.get('/api/destinations', (req, res) => {
+  const result = validateDestinationQuery(req.query);
+  if (!result.valid) {
+    return sendError(res, 400, 'Invalid query', 'One or more search filters are invalid.', result.errors);
+  }
+  const destinations = searchDestinations(result.value);
+  res.json({ count: destinations.length, filters: result.value, destinations });
+});
+
+// GET /api/destinations/:id – one destination.
+app.get('/api/destinations/:id', (req, res) => {
+  const dest = getDestination(req.params.id);
+  if (!dest) return sendError(res, 404, 'Not found', 'That destination is not supported.');
+  res.json(toPublic(dest));
+});
+
+// POST /api/plan – validates the trip request and returns itinerary + budget.
+app.post('/api/plan', async (req, res, next) => {
+  try {
+    if (!req.is('application/json')) {
+      return sendError(res, 415, 'Unsupported media type', 'Send the trip as JSON with the header Content-Type: application/json.');
+    }
+    const result = validatePlanInput(req.body);
+    if (!result.valid) {
+      return sendError(res, 400, 'Validation failed', result.errors.map((e) => e.message).join(' '), result.errors);
+    }
+    const input = result.value;
+    const dest = getDestination(input.destination);
+    const origin = await geocodeCity(input.departureCity); // null if not found → fallback estimate
+    res.json(buildPlan(input, dest, origin));
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Unknown API routes → JSON 404 (instead of an HTML page).
 app.use('/api', (req, res) => {
-  res.status(404).json({ error: 'Not found', message: `No API route for ${req.method} ${req.originalUrl}` });
+  sendError(res, 404, 'Not found', `No API route for ${req.method} ${req.path === '/' ? req.baseUrl : req.baseUrl + req.path}`);
 });
 
 // Central error handler: turns body-parser errors into readable JSON.
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   if (err.type === 'entity.too.large') {
-    return res.status(413).json({ error: 'Payload too large', message: 'Request body must be 10 KB or smaller.' });
+    return sendError(res, 413, 'Payload too large', `Request body must be ${BODY_LIMIT.replace('kb', ' KB')} or smaller.`);
   }
   if (err.type === 'entity.parse.failed') {
-    return res.status(400).json({ error: 'Malformed JSON', message: 'The request body is not valid JSON.' });
+    return sendError(res, 400, 'Malformed JSON', 'The request body is not valid JSON.');
   }
   console.error(err);
-  res.status(500).json({ error: 'Server error', message: 'Something went wrong on the server.' });
+  sendError(res, 500, 'Server error', 'Something went wrong on the server.');
 });
 
 // Only start listening when run directly (node server.js). On Vercel the
