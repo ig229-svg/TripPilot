@@ -47,4 +47,28 @@ npm test
 
 | Method | Route | Description |
 |---|---|---|
-| GET | `/api/health` | Returns server status |
+| GET | `/api/health` | Server status and version |
+| GET | `/api/options` | Allowed interests, accommodation types, travel styles, regions and limits |
+| GET | `/api/destinations` | Destinations. Optional query: `q`, `region`, `interest`, `style`, `maxDaily`, `sort` (`name`/`cost`) |
+| GET | `/api/destinations/:id` | One destination |
+| POST | `/api/plan` | JSON body → itinerary, budget, warnings and suggestions |
+
+Example `POST /api/plan` body:
+
+```json
+{
+  "departureCity": "Newark, NJ",
+  "destination": "rome",
+  "startDate": "2027-03-10",
+  "days": 5,
+  "budget": 5000,
+  "travelers": 2,
+  "accommodation": "hotel",
+  "style": "standard",
+  "interests": ["food", "culture"]
+}
+```
+
+`endDate` (YYYY-MM-DD) may be sent instead of `days`. Errors use a consistent format:
+`{ "error": "Validation failed", "message": "...", "details": [{ "field": "budget", "message": "..." }] }`
+with status 400 (invalid input or malformed JSON), 413 (body over 10 KB) or 415 (not JSON).

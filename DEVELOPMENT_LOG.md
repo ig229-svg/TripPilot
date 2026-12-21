@@ -97,3 +97,47 @@ Automatic-deployment check:
   these on each push, so the Vercel project does not appear to be connected to the repository.
 - **Fix required (developer, Vercel dashboard):** Project → Settings → Git → Connect Git Repository →
   `ig229-svg/TripPilot`, production branch `main`. Status: _pending re-test_.
+
+---
+
+## Stage 2 – Server routes (2026-12-21, commit `fdad761`)
+
+Work done:
+- `data/destinations.json`: 16 curated destinations. Each has coordinates, image URL, description,
+  neighborhoods, 12–13 interest-tagged activities (with best time of day and per-person cost),
+  6 dining experiences (2 per price level) and cost data (hotel room rates per style, breakfast,
+  local transport, fallback airfare).
+- `lib/constants.js` (allowed values + limits), `lib/destinations.js` (public view, daily cost
+  estimate, search/filter), `lib/validation.js`, `lib/transport.js`, `lib/budget.js`,
+  `lib/itinerary.js`, `lib/plan.js`.
+- Routes: `GET /api/options`, `GET /api/destinations` (validated `q`, `region`, `interest`, `style`,
+  `maxDaily`, `sort`), `GET /api/destinations/:id`, `POST /api/plan`.
+
+Technical decisions:
+- **Whole-dollar math.** Every daily cost is rounded to whole dollars first; category totals are
+  sums of daily values; the grand total is the sum of categories. So totals always add up exactly.
+- **Seeded random generator** (`seededRandom` in `lib/itinerary.js`): the seed is built from the
+  trip inputs, so identical requests give identical itineraries (testable), but changing interests,
+  style, dates or travelers changes the plan.
+- **Interest scoring:** +10 per matched interest; budget style penalizes activities over $60 and
+  favors free ones; luxury favors premium ones.
+- **Distance-based transport:** the departure city is geocoded on the server with the free Open-Meteo
+  Geocoding API; haversine distance → <50 mi local, <300 mi ground, otherwise airfare
+  `150 + 0.13 × miles` (× 0.85 budget, × 2.5 luxury). If geocoding fails, a fallback fare is used and
+  the user is told. `TRIPPILOT_OFFLINE=1` disables geocoding in automated tests.
+- **Strict validation:** unknown fields rejected; numbers must be JSON numbers (not strings);
+  real calendar dates only (`2027-02-30` rejected); city names limited to letters and basic
+  punctuation (blocks `<script>`); non-JSON content type → 415.
+
+Problems found while testing:
+- The destination query validator returned early on an unknown parameter and did not report the
+  other invalid filters. Fixed so all errors are reported together.
+- A Tokyo luxury trip with a $3,000 budget had no "shorten the trip" suggestion because even one day
+  was over budget. Added a combined "budget style + hostel" suggestion and a warning when
+  transportation alone exceeds the budget.
+
+Actual local test results: `npm test` → **51 tests, 51 passed, 0 failed**.
+
+Deployment: pushed to GitHub, but production did not update (GitHub shows no Vercel deployment
+for `fdad761`; `/api/destinations` on production returned 404). Waiting for the Vercel ↔ GitHub
+connection to be fixed (see Stage 1 verification).
