@@ -62,3 +62,14 @@ Suggested real tasks you can do with Codex on this repository (record what actua
 | 2 | | | |
 | 3 | | | |
 | Error | Describe a real Codex mistake, how you noticed it and how it was fixed | | |
+
+---
+
+## Stage 1 – GitHub connection (2026-12-20)
+
+- Developer created the public repository https://github.com/ig229-svg/TripPilot.
+- Before pushing, verified: repository root is the `Trip Pilot` folder (not the home directory),
+  branch `main`, only 12 project files tracked, no `node_modules`, `.env` or secret-like strings.
+- `git remote add origin https://github.com/ig229-svg/TripPilot.git` and `git push -u origin main`
+  (no force push). `git ls-remote` confirmed `refs/heads/main` = `ae1c1ad`.
+- Next: import into Vercel and verify the public URL.
