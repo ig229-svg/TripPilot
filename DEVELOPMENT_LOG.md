@@ -141,3 +141,18 @@ Actual local test results: `npm test` → **51 tests, 51 passed, 0 failed**.
 Deployment: pushed to GitHub, but production did not update (GitHub shows no Vercel deployment
 for `fdad761`; `/api/destinations` on production returned 404). Waiting for the Vercel ↔ GitHub
 connection to be fixed (see Stage 1 verification).
+
+---
+
+## Stage 1 & 2 – Deployment verification (2026-12-21 01:10 UTC)
+
+- **Root cause of the auto-deploy failure:** the Vercel project was connected to a different GitHub
+  repository (`ig229-svg/trippilot1`) instead of `ig229-svg/TripPilot`. The developer reconnected the
+  correct repository in Vercel → Settings → Git. The production URL `https://trippilot1.vercel.app/`
+  was kept.
+- **Retest:** bumped `version` to 1.1.0 (commit `b8a96c2`), pushed at 01:09:59 UTC. Production
+  `/api/health` returned `"version":"1.1.0"` at 01:10:16 UTC and GitHub showed the Vercel status
+  "Deployment has completed". Automatic deployment verified.
+- **Stage 2 on production:** 16 deployed tests executed with `curl` (D-01 – D-16 in `TESTING.md`), all
+  passed. Geocoding of the departure city works on Vercel ("Newark, NJ" → "Newark, New Jersey,
+  United States").
