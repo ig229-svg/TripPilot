@@ -8,6 +8,7 @@
  */
 const path = require('path');
 const express = require('express');
+const { version } = require('./package.json');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,6 +29,7 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
     app: 'TripPilot',
+    version,
     time: new Date().toISOString(),
   });
 });

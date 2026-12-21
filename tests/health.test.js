@@ -20,6 +20,7 @@ test('GET /api/health returns status ok', async () => {
   assert.strictEqual(res.status, 200);
   const body = await res.json();
   assert.strictEqual(body.status, 'ok');
+  assert.strictEqual(body.version, require('../package.json').version);
 });
 
 test('unknown API route returns JSON 404', async () => {
